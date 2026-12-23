@@ -1,0 +1,6 @@
+sortie/
+*.obj
+*.exe
+*.asi
+*.ppm
+*.log
