@@ -37,7 +37,37 @@ Un greffon VISE (`fumee_drift.asi`) lit la voiture, ses roues, les voitures proc
 Construire : invite « x64 Native Tools » de Visual Studio, `VISE_SDK` = dossier include du SDK VISE, puis `src/shaders.sh` (dxc) et `src/construit.bat`.
 
 ## English
-True 3D-simulated drift and burnout smoke for GTA VI on PC (LMB 0.8.1+ with VISE, NVIDIA RTX, DLSS + Ray Reconstruction on). Grab the zip from Releases and run `INSTALLER.bat` with the game closed.
+
+True 3D-simulated drift and burnout smoke for GTA VI on PC, replacing the game's tyre smoke particles.
+
+### Features
+- 3D fluid simulation around the car (12.5 cm grid) plus a 160 m world trail that stays on the track and slowly fades.
+- Smoke curls out of the rear tyres, thickens gradually and rises with the heat.
+- A small swirl on the tyre sidewall, on the inner side of the turn.
+- Pushed by your car and by nearby traffic; it flows around parked cars and never covers the bodywork.
+- Lit by the scene (day, night, ambient colour).
+- The game's own tyre smoke is removed (can be turned off).
+
+### Requirements
+1. GTA VI on PC with **LMB (LarpMoreBetter) 0.8.1** or newer.
+   Vodka 0.8.1 should work too (same codebase), not tried. Other launchers: untested.
+2. **VISE** mod loader: bundled with LMB, install it separately on Vodka. Tested with VISE 0.9.1.
+3. **NVIDIA RTX** graphics card.
+4. In game: **DLSS and Ray Reconstruction enabled** (LMB only hands the camera to DLSS with Ray Reconstruction).
+
+Nothing else needed: no ReShade, no Visual C++ runtime. Tested alongside OptiScaler, DLSS 5 NR and MFG Unlocker.
+
+### Install
+Download the zip from [Releases](../../releases), close the game, run `INSTALLER.bat` (it finds LMB or Vodka on its own, or asks you to drop the game folder in the window). Settings: `bin\plugins\fumee_drift.ini`, reloaded live in game. To remove: `DESINSTALLER.bat`.
+
+### Performance
+About 2-3 ms per frame on an RTX 4090 while there is smoke, almost nothing otherwise (the simulation sleeps 20 s after the last drift).
+
+### Troubleshooting
+Check `bin\plugins\fumee_drift.log`: "branche sur le DLSS de LMB" then "moteur de fumee pret" means it works; "pas de camera dans l'appel DLSS" means Ray Reconstruction is off. On any error the mod switches itself off and the game's smoke comes back.
+
+### How it works
+A VISE plugin (`fumee_drift.asi`) reads the car, its wheels, nearby vehicles and the camera every frame, and hooks LMB's DLSS call: the smoke is simulated and ray-marched in Direct3D 12 compute (`src/fumee.hlsl`) and composited into the frame right before DLSS.
 
 ## Crédits
 Simulation portée de Volumetric Drift Smoke (Cyberpunk 2077). Utilise [MinHook](https://github.com/TsudaKageyu/minhook) (licence BSD, `src/minhook/LICENSE.txt`).
